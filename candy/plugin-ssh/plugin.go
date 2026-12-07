@@ -33,7 +33,8 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // plugin_input. Subcommands is derived from SshCmd's OWN Kong tags via sdk.KongSubcommands
 // (F-CLI-NEST) so `charly ssh --help` lists the nested tunnel spice/vnc subcommands.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta([]sdk.ProvidedCapability{{Class: "command", Word: "ssh", Subcommands: sdk.KongSubcommands(&SshCmd{})}},
+	return sdk.NewMeta(
+		[]sdk.ProvidedCapability{{Class: "command", Word: "ssh", Subcommands: sdk.KongSubcommands(&SshCmd{})}},
 		schemaFS)
 }
 
